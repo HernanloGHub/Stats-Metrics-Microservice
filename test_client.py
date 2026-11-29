@@ -13,6 +13,7 @@ def send_calculate_request(label, payload):
 
 
 def main():
+    """Run health check and sample valid or invalid requests against the microservice."""
     # 1. Check if the server is running
     print("--- Health Check ---")
     health = requests.get(f"{BASE_URL}/health")

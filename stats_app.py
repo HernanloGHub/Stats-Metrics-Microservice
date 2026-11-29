@@ -6,12 +6,14 @@ DECIMAL_PLACES = 2
 
 
 def is_valid_number(item):
+    """Return True if an item is int or float"""
     if isinstance(item, bool):
         return False
     return isinstance(item, (int, float))
 
 
 def all_items_are_numbers(values):
+    """Return True if every item in values is a valid number"""
     for item in values:
         if not is_valid_number(item):
             return False
@@ -19,6 +21,7 @@ def all_items_are_numbers(values):
 
 
 def validate_request_data(data):
+    """Validate incoming JSON payload and return values or error message"""
     if data is None or "values" not in data:
         return None, "Please send JSON with a 'values' list."
     values = data["values"]
@@ -30,6 +33,7 @@ def validate_request_data(data):
 
 
 def calculate_percentages(values, total):
+    """Return each value's percentage or 0.0 if total is zero"""
     percentages = []
     for number in values:
         if total == 0:
@@ -41,6 +45,7 @@ def calculate_percentages(values, total):
 
 
 def build_stats_response(values):
+    """Compute and return a dictionary of count, total, average and percentages"""
     count = len(values)
     total = round(sum(values), DECIMAL_PLACES)
     average = round(total / count, DECIMAL_PLACES)
@@ -55,11 +60,13 @@ def build_stats_response(values):
 
 @app.route("/health", methods=["GET"])
 def health_check():
+    """Return a 200 OK status to confirm the service is running"""
     return jsonify({"status": "ok"}), 200
 
 
 @app.route("/calculate", methods=["POST"])
 def calculate():
+    """Handle post request to calculate and return stats or error"""
     data = request.get_json(silent=True)
     values, error_message = validate_request_data(data)
     if error_message is not None:
